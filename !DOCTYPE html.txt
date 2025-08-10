@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: float 6s linear infinite;
+    }
+    .heart::before, .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+    }
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+    .heart::after {
+        left: -10px;
+        top: 0;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+        100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+    }
+
+    /* Envelope styling */
+    .envelope {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        cursor: pointer;
+        perspective: 1000px;
+        z-index: 5;
+    }
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: #ff7b7b;
+        transform-origin: top;
+        transition: transform 1s ease;
+        z-index: 2;
+    }
+    .pocket {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: #ff4c4c;
+        z-index: 1;
+    }
+    .open .flap {
+        transform: rotateX(-180deg);
+    }
+
+    /* Image and letter */
+    .content {
+        position: absolute;
+        text-align: center;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: opacity 1.5s ease;
+        z-index: 10;
+        max-width: 90%;
+    }
+    .content img {
+        width: 300px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+    }
+    .text {
+        font-size: 18px;
+        color: #d6336c;
+        max-width: 90%;
+        margin: auto;
+        white-space: pre-wrap;
+        overflow: hidden;
+        border-right: .15em solid #ff4c4c;
+        animation: typing 4s steps(60, end) forwards, blink .75s step-end infinite;
+    }
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+    @keyframes blink {
+        from, to { border-color: transparent }
+        50% { border-color: #ff4c4c }
+    }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<script>
+for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- Envelope -->
+<div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="pocket"></div>
+</div>
+
+<!-- Hidden content -->
+<div class="content" id="content">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK..." alt="Us ❤️">
+    <div class="text">
+        I have been feeling really impatient to ask if you would want to be my girlfriend, I'm still going to ask you on the date but my patience is soo thin, and I thought that instead of just asking you over text, that it would be different if I coded this instead for you.
+    </div>
+</div>
+
+<script>
+function openEnvelope() {
+    let envelope = document.querySelector('.envelope');
+    envelope.classList.add('open');
+    setTimeout(() => {
+        envelope.style.display = 'none';
+        document.getElementById('content').style.opacity = 1;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
